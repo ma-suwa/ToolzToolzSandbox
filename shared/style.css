@@ -32,3 +32,27 @@ body {
     width: 320px;
     max-width: 100%;
 }
+
+#back-to-index {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(40, 40, 40, 0.9);
+    border: 1px solid #444;
+    color: #9cd0ff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+#back-to-index:hover {
+    border-color: #9cd0ff;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding-top: 56px;
+    }
+}

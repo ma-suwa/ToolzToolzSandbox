@@ -8,6 +8,8 @@ export function init({ defaultParams, setupP5 }) {
     const canvasContainer = document.getElementById('canvas-container');
     const paneContainer = document.getElementById('pane-container');
 
+    addBackLink();
+
     const params = getParamsFromUrl(defaultParams);
 
     const instance = new p5((p) => {
@@ -35,4 +37,14 @@ export function init({ defaultParams, setupP5 }) {
     });
 
     return { instance, pane, params };
+}
+
+// 画面左上に「一覧へ戻る」リンクを差し込む(各ツールの index.html は変更不要)
+function addBackLink() {
+    if (document.getElementById('back-to-index')) return;
+    const link = document.createElement('a');
+    link.id = 'back-to-index';
+    link.href = '../../index.html';
+    link.textContent = '← 一覧へ';
+    document.body.prepend(link);
 }
