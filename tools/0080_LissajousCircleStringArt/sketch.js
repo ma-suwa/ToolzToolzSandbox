@@ -55,7 +55,7 @@ export const setupP5 = (p, params, container) => {
     const drawArt = (g, cp) => {
         const S = CANVAS_SIZE;
         const units     = Math.round(num(cp.Units, 4, 1, 12));
-        const strings   = Math.round(num(cp.Strings, 160, 10, 400));
+        const strings   = Math.round(num(cp.Strings, 200, 10, 400));
         const coverage  = num(cp.Coverage, 0.5, 0.05, 1);
         const cr        = num(cp.CircleRadius, 0.2, 0.02, 0.5) * S;
         const cOff      = num(cp.CircleOffset, 0.24, 0, 0.5) * S;
