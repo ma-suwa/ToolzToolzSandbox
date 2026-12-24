@@ -16,7 +16,11 @@ shared/
   datetime.js       ダウンロードファイル名用の日時フォーマッタ
   style.css         最低限のレイアウト(canvas + パラメーターパネル)
 
+scripts/
+  make-thumbnails.mjs  一覧ページ用サムネイル(tools/<id>/thumb.jpg)の生成
+
 tools/
+  manifest.js       トップページ一覧に出すツールの定義(名前・シリーズ)
   0002_OneFlower/
     index.html
     sketch.js       defaultParams + setupP5(p5スケッチ本体) + exportSVG/exportPNG
@@ -31,6 +35,9 @@ tools/
    - `category` を揃えると TweakPane 上で同じフォルダにまとまる
    - `exportSVG` / `exportPNG` はそのまま流用可能(p5-svgでcreateGraphicsするだけ)
 3. `index.html` の `<title>` を変更する(他はコピーのままでOK)
+4. トップページの一覧に載せるため、`tools/manifest.js` の `TOOLS` に1行追加する(`id` / 日本語の `name` / `series`)
+5. サムネイルを生成する(簡易サーバー起動中に `node scripts/make-thumbnails.mjs`。`thumb.jpg` が無いツールだけ作られる。全部作り直すときは `--all`)
+   - Playwright が必要。サムネイルが無くてもカードには番号が表示されるので一覧は壊れない
 
 ## 起動方法
 
