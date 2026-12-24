@@ -47,5 +47,6 @@ export const TOOLS = [
     { id: "0076_GradientDotsMatrix", name: "ドットマトリクス", series: "gradient" },
     { id: "0077_GradientTriangleMesh", name: "ローポリメッシュ", series: "gradient" },
     { id: "0078_GradientArcSpectrum", name: "アークスペクトラム", series: "gradient" },
-    { id: "0079_GradientBlobCluster", name: "ブロブクラスター", series: "gradient" }
+    { id: "0079_GradientBlobCluster", name: "ブロブクラスター", series: "gradient" },
+    { id: "0080_LissajousCircleStringArt", name: "リサージュ×円のストリングアート", series: "basic" }
 ];
