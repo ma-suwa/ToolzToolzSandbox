@@ -5,7 +5,7 @@ const TAU = Math.PI * 2;
 
 export const defaultParams = {
     Units:        { value: 4,    type: "number", min: 1,    max: 12,   step: 1,    label: "Units/回転の数",            category: "Layout/配置" },
-    Strings:      { value: 200,  type: "number", min: 10,   max: 400,  step: 1,    label: "Strings/糸の本数(1ユニット)", category: "Layout/配置" },
+    Strings:      { value: 200,  type: "number", min: 10,   max: 1000, step: 1,    label: "Strings/糸の本数(1ユニット)", category: "Layout/配置" },
     Coverage:     { value: 0.5,   type: "number", min: 0.05, max: 1,    step: 0.05, label: "Coverage/糸を張る範囲",       category: "Layout/配置" },
 
     CircleRadius: { value: 0.2,  type: "number", min: 0.02, max: 0.5,  step: 0.01, label: "CircleRadius/円の半径",       category: "Circle/円" },
@@ -55,7 +55,7 @@ export const setupP5 = (p, params, container) => {
     const drawArt = (g, cp) => {
         const S = CANVAS_SIZE;
         const units     = Math.round(num(cp.Units, 4, 1, 12));
-        const strings   = Math.round(num(cp.Strings, 200, 10, 400));
+        const strings   = Math.round(num(cp.Strings, 200, 10, 1000));
         const coverage  = num(cp.Coverage, 0.5, 0.05, 1);
         const cr        = num(cp.CircleRadius, 0.2, 0.02, 0.5) * S;
         const cOff      = num(cp.CircleOffset, 0.24, 0, 0.5) * S;
