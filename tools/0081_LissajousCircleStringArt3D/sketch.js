@@ -39,7 +39,7 @@ export const defaultParams = {
     PhaseZ:       { value: 0,    type: "number", min: 0,    max: 360,  step: 5,    label: "PhaseZ/うねりの位相",         category: "3D/奥行き" },
     UnitStep:     { value: 0,    type: "number", min: -0.2, max: 0.2,  step: 0.01, label: "UnitStep/ユニットごとの段差", category: "3D/奥行き" },
 
-    AutoRotate:   { value: true, type: "boolean", label: "AutoRotate/自動回転",                                           category: "View/視点" },
+    AutoRotate:   { value: false, type: "boolean", label: "AutoRotate/自動回転",                                           category: "View/視点" },
     RotateSpeed:  { value: 1,    type: "number", min: -10,  max: 10,   step: 0.5,  label: "RotateSpeed/回転速度",        category: "View/視点" },
     ViewTilt:     { value: 50,   type: "number", min: 0,    max: 180,  step: 5,    label: "ViewTilt/初期視点の傾き",     category: "View/視点" },
     FOV:          { value: 35,   type: "number", min: 5,    max: 90,   step: 1,    label: "FOV/遠近感(画角)",            category: "View/視点" },
@@ -172,7 +172,7 @@ export const setupP5 = (p, params, container) => {
             if (lastTilt !== null) placeCamera(fov, tilt);
             lastTilt = tilt;
         }
-        controls.autoRotate = cp.AutoRotate !== false;
+        controls.autoRotate = cp.AutoRotate === true;
         controls.autoRotateSpeed = num(cp.RotateSpeed, 1, -10, 10);
 
         const bg = new THREE.Color(hexOr(cp.Background, "#2a2a2c"));
