@@ -7,6 +7,7 @@ Next.js を使わない、素の HTML/JS だけの実験環境。`tools/` 配下
 ```
 shared/
   vendor/           p5.js / p5-svg / tweakpane 本体(ローカルvendor、npm不要)
+    three/          three.js r188 本体 + 使うaddon(OrbitControls / 太線用 Line系)。3Dツールは index.html の importmap で読み込む
   bootstrap.js      p5インスタンス生成 + TweakPane構築 + URL同期を配線する共通処理
   createTweakPane.js  defaultParams定義からTweakPaneのUIを自動生成
   urlParams.js      URLクエリ ⇔ パラメータの相互変換
